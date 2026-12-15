@@ -4,7 +4,7 @@ Aplicación web y API RESTful desarrollada bajo el patrón **MVC** en PHP con re
 
 ## Exposición del proyecto
 
-* **Video de demostración:** `[Agregar aquí el enlace del video de exposición]`
+* **Video de demostración:** `https://youtu.be/Enhsa78WeaY`
 
 ## Funcionalidades principales
 
