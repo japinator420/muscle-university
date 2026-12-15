@@ -42,6 +42,10 @@ try {
         case 'ordenes':
             require __DIR__ . '/routes/ordenes.php';
             break;
+        
+        case 'auth':
+            require_once __DIR__ . '/routes/auth.php';
+            break;
 
         default:
             http_response_code(404);

@@ -1,10 +1,3 @@
-/*
-========================================= 
-		ALUMNO: AMIR ALVAREZ
-        MOTOR: MYSQL
-=========================================
-*/
-
 DROP DATABASE IF EXISTS `muscle_university`;
 CREATE DATABASE `muscle_university`
     CHARACTER SET utf8mb4
@@ -16,11 +9,12 @@ USE `muscle_university`;
 		USUARIOS Y SUSCRIPCIONES
 =========================================
 */
--- Tabla central de usuarios (clientes, asesores y futuro admin)
+-- Tabla central de usuarios (clientes, asesores y admin)
 CREATE TABLE `usuarios` (
     `id_usuario` INT AUTO_INCREMENT PRIMARY KEY,
     `nombre` VARCHAR(50) NOT NULL,
     `correo` VARCHAR(100) NOT NULL UNIQUE,
+    `password_hash` VARCHAR(255) NOT NULL,
     `rol` ENUM('cliente', 'asesor', 'admin') NOT NULL DEFAULT 'cliente',
     `edad` INT NULL,
     `inicio_contrato` DATE NULL,
@@ -124,12 +118,12 @@ CREATE TABLE `detalle_orden` (
 		INSERTAMOS LOS USUARIOS
 =========================================
 */
-INSERT INTO `usuarios` (`nombre`, `correo`, `rol`, `edad`, `inicio_contrato`, `estado`) VALUES
-('Peter Parker', 'peter.parker@muscleu.test', 'cliente', 22, NULL, TRUE),
-('Diana Prince', 'diana.prince@muscleu.test', 'cliente', 28, NULL, TRUE),
-('Chris Bumstead', 'cbum.coach@muscleu.test', 'asesor', 31, '2025-01-15', TRUE),
-('Elena Rostova', 'elena.coach@muscleu.test', 'asesor', 29, '2025-06-01', TRUE),
-('Admin General', 'admin@muscleu.test', 'admin', 35, '2024-01-10', TRUE);
+INSERT INTO `usuarios` (`nombre`, `correo`, `password_hash`, `rol`, `edad`, `inicio_contrato`, `estado`) VALUES
+('Peter Parker', 'peter.parker@muscleu.test', '$2y$10$CyE5yjMay59HUzCNTWl8aeVDU3gf0q2i2OfYIKMYQPaJ5JudszoPy', 'cliente', 22, NULL, TRUE),
+('Diana Prince', 'diana.prince@muscleu.test', '$2y$10$CyE5yjMay59HUzCNTWl8aeVDU3gf0q2i2OfYIKMYQPaJ5JudszoPy', 'cliente', 28, NULL, TRUE),
+('Chris Bumstead', 'cbum.coach@muscleu.test', '$2y$10$j42tUyqNayrAwy2UOWc74.J9VMm8pjKAbINxu38TwjRQaarWehm8.', 'asesor', 31, '2025-01-15', TRUE),
+('Elena Rostova', 'elena.coach@muscleu.test', '$2y$10$j42tUyqNayrAwy2UOWc74.J9VMm8pjKAbINxu38TwjRQaarWehm8.', 'asesor', 29, '2025-06-01', TRUE),
+('Admin General', 'admin@muscleu.test', '$2y$10$Bgoj2QdQL5yaE2Kz4TbFHeFMbFkNaju88CiY4./7JGTrXOac39JFe', 'admin', 35, '2024-01-10', TRUE);
 
 /*
 ========================================= 
@@ -152,7 +146,7 @@ INSERT INTO `productos` (`nombre`, `descripcion`, `precio`, `id_categoria`, `est
 -- Categoría 1: Suplementos
 ('Multivitamínico Daily', 'Fórmula diaria con vitaminas y minerales esenciales.', 59.90, 1, TRUE, 'multivitaminico.jpg', CURRENT_DATE),
 ('Omega 3 Ultra', 'Ácidos grasos EPA y DHA para salud articular y cardiovascular.', 74.90, 1, TRUE, 'omega3.jpg', CURRENT_DATE),
-('Pre-Entreno Pump', 'Mezcla energética para enfoque y bombeo muscular.', 99.00, 1, TRUE, 'preentreno.jpg', CURRENT_DATE),
+('Pre-Entreno Pump', 'Mezcla energética para enfoque y bombeo muscular.', 99.00, 1, TRUE, 'preentreno_pump.jpg', CURRENT_DATE),
 ('ZMA Nocturno', 'Zinc, magnesio y vitamina B6 para recuperación.', 64.50, 1, TRUE, 'zma.jpg', CURRENT_DATE),
 ('Colágeno Hidrolizado', 'Soporte para tendones, ligamentos y articulaciones.', 79.00, 1, TRUE, 'colageno.jpg', CURRENT_DATE),
 

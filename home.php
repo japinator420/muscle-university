@@ -15,12 +15,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body class="flex flex-col">
-    <header class="text-center p-8 hero-website">
+    <header id= "hero-website" class="text-center p-8">
         <h1 class="text-8xl p-4">Muscle University</h1> 
         <p>El cambio comienza contigo.</p>
         <div class="mt-4 flex justify-center gap-4">
             <a href="pages/rutinas.php" class="bg-brand-primary p-1.5 rounded-xl scale-100 hover:scale-110 transition-transform duration-300 border-2 border-white shadow-md hover:shadow-brand-primary">Explorar Rutinas</a>
-            <a href="pages/contactanos.php" class="bg-brand-primary p-1.5 rounded-xl scale-100 hover:scale-110 transition-transform duration-300 border-2 border-white shadow-md hover:shadow-brand-primary">Unirme Ahora</a>
+            <a href="pages/auth.php?tab=register" class="bg-brand-primary p-1.5 rounded-xl scale-100 hover:scale-110 transition-transform duration-300 border-2 border-white shadow-md hover:shadow-brand-primary">Unirme Ahora</a>
         </div>
     </header>
     <?php

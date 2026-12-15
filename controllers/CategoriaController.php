@@ -155,9 +155,21 @@ class CategoriaController
             return;
         }
 
+        $idCategoriaPadre = array_key_exists('id_categoria_padre', $input)
+            ? ($input['id_categoria_padre'] !== '' && $input['id_categoria_padre'] !== null
+                ? (int) $input['id_categoria_padre']
+                : null)
+            : ($existente['id_categoria_padre'] !== null ? (int) $existente['id_categoria_padre'] : null);
+
+        $estado = array_key_exists('estado', $input)
+            ? (int) $input['estado']
+            : (int) ($existente['estado'] ?? 1);
+
         CategoriaModel::actualizar($pdo, $id, [
             'nombre' => $nombre,
             'descripcion' => $descripcion,
+            'id_categoria_padre' => $idCategoriaPadre,
+            'estado' => $estado,
             'imagen_referencial' => $imagen,
         ]);
 

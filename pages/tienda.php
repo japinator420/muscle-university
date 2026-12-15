@@ -27,12 +27,12 @@
     <p id="estado-tienda" class="text-center mt-4 text-sm opacity-80"></p>
 
     <section id="vista-categorias">
-        <div id="contenedor-categorias" class="flex flex-row flex-wrap m-5 gap-6 justify-center"></div>
+        <div id="contenedor-categorias" class="flex flex-col flex-wrap m-5 gap-6 justify-center items-center"></div>
     </section>
 
     <section id="vista-productos" class="hidden">
         <div class="flex flex-col items-center gap-6 my-6 px-4">
-            <div id="contenedor-productos" class="flex flex-row flex-wrap m-5 gap-6 justify-center"></div>
+            <div id="contenedor-productos" class="flex flex-col flex-wrap m-5 gap-6 justify-center items-center"></div>
             <button
                 type="button"
                 id="btn-volver-categorias"
@@ -106,7 +106,7 @@
                         <button
                             type="button"
                             data-id-categoria="${id}"
-                            class="btn-categoria text-center p-8 border rounded-xl border-white cursor-pointer"
+                            class="btn-categoria w-200 text-center p-8 border rounded-xl border-white cursor-pointer"
                         >
                             <h3 class="text-3xl font-bold tracking-wide">${escaparHtml(cat.nombre)}</h3>
                             <p class="mt-2">${escaparHtml(cat.descripcion)}</p>
@@ -144,7 +144,7 @@
                         : '';
 
                     return `
-                        <div class="text-center p-8 border rounded-xl border-white">
+                        <div class="text-center w-200 p-8 border rounded-xl border-white">
                             ${imagen}
                             <h3 class="text-xl font-bold">${escaparHtml(prod.nombre)}</h3>
                             <p class="mt-1">${escaparHtml(prod.descripcion)}</p>

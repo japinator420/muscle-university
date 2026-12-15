@@ -4,6 +4,7 @@ class UsuarioController
 {
     private UsuarioModel $modelo;
     private const ROLES_PERMITIDOS = ['cliente', 'asesor', 'admin'];
+    private const LONGITUD_MINIMA_PASSWORD = 8;
 
     public function __construct(UsuarioModel $modelo)
     {
@@ -197,6 +198,35 @@ class UsuarioController
             return ['error' => 'Rol no permitido (cliente, asesor, admin).', 'datos' => null];
         }
 
+        $password = null;
+        $passwordPresente = array_key_exists('password', $entrada)
+            && $entrada['password'] !== null
+            && (string) $entrada['password'] !== '';
+
+        if ($esCreacion) {
+            if (!$passwordPresente || !is_string($entrada['password'])) {
+                return ['error' => 'La contraseña es obligatoria.', 'datos' => null];
+            }
+            if (mb_strlen($entrada['password']) < self::LONGITUD_MINIMA_PASSWORD) {
+                return [
+                    'error' => 'La contraseña debe tener al menos ' . self::LONGITUD_MINIMA_PASSWORD . ' caracteres.',
+                    'datos' => null,
+                ];
+            }
+            $password = $entrada['password'];
+        } elseif ($passwordPresente) {
+            if (!is_string($entrada['password'])) {
+                return ['error' => 'La contraseña debe ser una cadena de texto.', 'datos' => null];
+            }
+            if (mb_strlen($entrada['password']) < self::LONGITUD_MINIMA_PASSWORD) {
+                return [
+                    'error' => 'La nueva contraseña debe tener al menos ' . self::LONGITUD_MINIMA_PASSWORD . ' caracteres.',
+                    'datos' => null,
+                ];
+            }
+            $password = $entrada['password'];
+        }
+
         $edad = null;
         if (array_key_exists('edad', $entrada) && $entrada['edad'] !== null && $entrada['edad'] !== '') {
             if (!is_numeric($entrada['edad']) || (int) $entrada['edad'] != $entrada['edad']) {
@@ -226,16 +256,22 @@ class UsuarioController
             $estado = $estado ? 1 : 0;
         }
 
+        $datos = [
+            'nombre' => $nombre,
+            'correo' => $correo,
+            'rol' => $rol,
+            'edad' => $edad,
+            'inicio_contrato' => $inicioContrato,
+            'estado' => $estado,
+        ];
+
+        if ($password !== null) {
+            $datos['password'] = $password;
+        }
+
         return [
             'error' => null,
-            'datos' => [
-                'nombre' => $nombre,
-                'correo' => $correo,
-                'rol' => $rol,
-                'edad' => $edad,
-                'inicio_contrato' => $inicioContrato,
-                'estado' => $estado,
-            ],
+            'datos' => $datos,
         ];
     }
 
